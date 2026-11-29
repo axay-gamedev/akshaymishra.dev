@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./styles/WhatIDo.css";
 
 const disciplines = [
@@ -39,6 +40,8 @@ const disciplines = [
 ];
 
 const WhatIDo = () => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+
   return (
     <section className="whatIDO" aria-label="What I do">
       <div className="what-heading">
@@ -61,17 +64,17 @@ const WhatIDo = () => {
         <div className="what-box-in">
           {disciplines.map((discipline, index) => (
             <article
-              className={`what-content what-noTouch ${index === 0 ? "what-content-active" : ""}`}
+              className={`what-content ${activeIndex === index ? "what-content-active" : ""}`}
               key={discipline.number}
               role="button"
               tabIndex={0}
               aria-label={`${discipline.title} details`}
-              aria-expanded={index === 0 ? undefined : undefined}
-              onClick={(event) => handleClick(event.currentTarget)}
+              aria-expanded={activeIndex === index}
+              onClick={() => setActiveIndex((current) => current === index ? null : index)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  handleClick(event.currentTarget);
+                  setActiveIndex((current) => current === index ? null : index);
                 }
               }}
             >
@@ -110,18 +113,3 @@ const WhatIDo = () => {
 
 export default WhatIDo;
 
-function handleClick(container: HTMLDivElement) {
-  const wasActive = container.classList.contains("what-content-active");
-  const parent = container.parentElement;
-  if (!parent) return;
-
-  Array.from(parent.children).forEach((sibling) => {
-    sibling.classList.remove("what-content-active", "what-sibling");
-  });
-  if (!wasActive) {
-    container.classList.add("what-content-active");
-    Array.from(parent.children).forEach((sibling) => {
-      if (sibling !== container) sibling.classList.add("what-sibling");
-    });
-  }
-}
