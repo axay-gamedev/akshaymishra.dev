@@ -60,13 +60,12 @@ const WhatIDo = () => (
     </div>
     <div className="what-panel">
       <div className="what-panel-topline">
-        <span>CAPABILITIES & TOOLKIT</span>
         <span>01 — 03</span>
       </div>
       <BranchedMenu
         items={disciplines}
-        defaultOpen={[0]}
-        defaultActive="React"
+        defaultOpen={[2]}
+        defaultActive="Data Structures"
         width={620}
         rowHeight={29}
         indent={190}
