@@ -1,18 +1,23 @@
 .whatIDO {
-  width: var(--cWidth);
+  width: min(var(--cWidth), calc(100% - 104px));
   max-width: 1540px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: clamp(92px, 12vh, 150px) 0;
+  padding: clamp(110px, 14vh, 170px) 0 clamp(90px, 12vh, 140px);
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(280px, .82fr) minmax(500px, 1.18fr);
+  grid-template-columns: minmax(300px, .82fr) minmax(560px, 1.18fr);
   align-items: center;
-  gap: clamp(48px, 7vw, 120px);
+  gap: clamp(56px, 8vw, 140px);
   position: relative;
-  z-index: 20;
+  z-index: 100;
 }
-.what-heading { align-self: center; padding-left: clamp(0px, 3vw, 54px); }
+.what-heading {
+  align-self: center;
+  padding-left: clamp(0px, 2vw, 34px);
+  position: relative;
+  z-index: 102;
+}
 .what-kicker,.what-panel-topline {
   color: rgb(235 226 244 / .48);
   font-size: 10px;
@@ -22,41 +27,66 @@
 .what-kicker { margin: 0 0 24px; }
 .what-heading h2 {
   margin: 0;
-  font-size: clamp(68px, 7.2vw, 112px);
+  font-size: clamp(72px, 7.3vw, 116px);
   line-height: .88;
   letter-spacing: -.075em;
   font-weight: 650;
 }
 .what-heading h2 span { color: var(--accentColor); font-style: italic; }
 .what-heading-note {
-  color: rgb(235 226 244 / .52);
-  max-width: 290px;
+  color: rgb(235 226 244 / .58);
+  max-width: 310px;
   font-size: 14px;
   line-height: 1.7;
   margin-top: 28px;
 }
-.what-panel { width: 100%; min-width: 0; position: relative; z-index: 21; }
+.what-panel {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 103;
+  isolation: isolate;
+  padding: 22px 28px 24px;
+  box-sizing: border-box;
+  background: rgba(9, 7, 10, .96);
+  border-left: 1px solid rgba(196, 154, 255, .28);
+  box-shadow: 0 0 55px rgba(9, 7, 10, .55);
+}
 .what-panel-topline {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 0 2px 17px;
   border-bottom: 1px solid rgb(255 255 255 / .14);
   margin-bottom: 12px;
 }
-@media(max-width: 1100px) {
-  .whatIDO { grid-template-columns: minmax(220px,.72fr) minmax(440px,1.28fr); gap: 35px; }
+@media(max-width: 1200px) {
+  .whatIDO {
+    width: min(var(--cWidth), calc(100% - 72px));
+    grid-template-columns: minmax(240px, .72fr) minmax(480px, 1.28fr);
+    gap: 42px;
+  }
   .what-heading { padding-left: 0; }
-  .what-heading h2 { font-size: clamp(58px,7vw,82px); }
+  .what-heading h2 { font-size: clamp(64px, 7vw, 90px); }
+  .what-panel { padding: 20px 22px; }
 }
 @media(max-width: 900px) {
-  .whatIDO { min-height: auto; padding: 90px 0 110px; display:flex; flex-direction:column; align-items:stretch; gap:38px; }
-  .what-heading { padding:0; }
-  .what-kicker { margin-bottom:16px; }
-  .what-heading h2 { font-size:clamp(62px,12vw,88px); }
-  .what-heading-note { margin-top:18px; }
-  .what-panel { max-width:680px; }
+  .whatIDO {
+    width: min(var(--cWidth), calc(100% - 48px));
+    min-height: auto;
+    padding: 100px 0 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+  }
+  .what-heading { padding: 0; }
+  .what-kicker { margin-bottom: 16px; }
+  .what-heading h2 { font-size: clamp(66px, 12vw, 92px); }
+  .what-heading-note { margin-top: 18px; }
+  .what-panel { max-width: 720px; align-self: flex-end; }
 }
-@media(max-width:480px) {
-  .whatIDO { width:calc(100% - 36px); padding:72px 0 82px; gap:30px; }
-  .what-panel-topline { font-size:8px; }
+@media(max-width: 520px) {
+  .whatIDO { width: calc(100% - 36px); padding: 76px 0 86px; gap: 30px; }
+  .what-panel { padding: 16px 14px 18px; }
+  .what-panel-topline { font-size: 8px; }
 }
