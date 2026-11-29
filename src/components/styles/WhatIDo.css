@@ -10,7 +10,7 @@
   align-items: center;
   gap: clamp(48px, 7vw, 120px);
   position: relative;
-  z-index: 9;
+  z-index: 20;
 }
 
 .what-heading {
@@ -41,7 +41,12 @@
   line-height: 1.7;
   margin-top: 28px;
 }
-.what-panel { width: 100%; min-width: 0; }
+.what-panel {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 21;
+}
 .what-panel-topline {
   display: flex;
   justify-content: space-between;
@@ -62,7 +67,7 @@
   padding: 23px 26px;
   box-sizing: border-box;
   border: 1px solid rgb(255 255 255 / .16);
-  background: linear-gradient(110deg, rgb(255 255 255 / .035), rgb(255 255 255 / .012));
+  background: linear-gradient(110deg, rgba(14, 11, 17, .98), rgba(10, 8, 12, .96));
   transition: border-color .35s ease, background .35s ease, padding .35s ease;
   cursor: pointer;
   outline: none;
@@ -71,7 +76,7 @@
 .what-content:focus-visible,
 .what-content-active {
   border-color: rgb(194 164 255 / .64);
-  background: linear-gradient(110deg, rgb(194 164 255 / .095), rgb(255 255 255 / .018));
+  background: linear-gradient(110deg, rgba(35, 25, 46, .99), rgba(14, 10, 18, .98));
 }
 .what-card-head {
   display: flex;
