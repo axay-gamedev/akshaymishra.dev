@@ -1,6 +1,4 @@
-import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const disciplines = [
   {
@@ -41,27 +39,6 @@ const disciplines = [
 ];
 
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const containers = containerRef.current.filter(
-      (container): container is HTMLDivElement => container !== null
-    );
-    const onClick = (event: Event) => {
-      const container = event.currentTarget;
-      if (container instanceof HTMLDivElement) handleClick(container);
-    };
-
-    if (ScrollTrigger.isTouch) {
-      containers.forEach((container) => {
-        container.classList.remove("what-noTouch");
-        container.addEventListener("click", onClick);
-      });
-    }
-
-    return () => containers.forEach((container) => container.removeEventListener("click", onClick));
-  }, []);
-
   return (
     <section className="whatIDO" aria-label="What I do">
       <div className="what-heading">
@@ -86,10 +63,11 @@ const WhatIDo = () => {
             <article
               className={`what-content what-noTouch ${index === 0 ? "what-content-active" : ""}`}
               key={discipline.number}
-              ref={(el) => { containerRef.current[index] = el; }}
               role="button"
               tabIndex={0}
               aria-label={`${discipline.title} details`}
+              aria-expanded={index === 0 ? undefined : undefined}
+              onClick={(event) => handleClick(event.currentTarget)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
