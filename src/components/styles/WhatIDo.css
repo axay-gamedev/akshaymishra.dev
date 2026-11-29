@@ -124,14 +124,15 @@
 .what-content-active .what-arrow::before { transform: rotate(225deg); top: 12px; }
 .what-content-active .what-arrow { border-color: var(--accentColor); }
 .what-content-in {
-  display: grid;
-  grid-template-rows: 0fr;
+  display: block;
+  max-height: 0;
+  overflow: hidden;
   opacity: 0;
-  transition: grid-template-rows .42s ease, opacity .3s ease, margin .3s ease;
+  transition: max-height .42s ease, opacity .3s ease, margin .3s ease;
   margin: 0 0 0 46px;
 }
 .what-content-active .what-content-in {
-  grid-template-rows: 1fr;
+  max-height: 520px;
   opacity: 1;
   margin-top: 19px;
 }
