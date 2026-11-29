@@ -9,7 +9,7 @@ const disciplines = [
     description:
       "Full-stack products, polished interfaces and real-time experiences. From React frontends and Node.js APIs to collaborative apps powered by live events and peer-to-peer communication.",
     groups: [
-      { label: "Frontend", skills: ["JavaScript", "TypeScript", "React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
+      { label: "Frontend", skills: ["JavaScript", "TypeScript", "React", "Next.js", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "Vite"] },
       { label: "Backend", skills: ["Node.js", "Express", "REST APIs", "Socket.IO", "WebRTC"] },
       { label: "Data & tools", skills: ["MongoDB", "MySQL", "Firebase", "Git", "GitHub"] },
     ],
