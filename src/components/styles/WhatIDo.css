@@ -12,15 +12,9 @@
   position: relative;
   z-index: 20;
 }
-
-.what-heading {
-  align-self: center;
-  padding-left: clamp(0px, 3vw, 54px);
-}
-.what-kicker,
-.what-panel-topline,
-.what-panel-foot {
-  color: rgb(235 226 244 / 0.48);
+.what-heading { align-self: center; padding-left: clamp(0px, 3vw, 54px); }
+.what-kicker,.what-panel-topline {
+  color: rgb(235 226 244 / .48);
   font-size: 10px;
   letter-spacing: .22em;
   font-weight: 500;
@@ -41,192 +35,28 @@
   line-height: 1.7;
   margin-top: 28px;
 }
-.what-panel {
-  width: 100%;
-  min-width: 0;
-  position: relative;
-  z-index: 21;
-}
+.what-panel { width: 100%; min-width: 0; position: relative; z-index: 21; }
 .what-panel-topline {
   display: flex;
   justify-content: space-between;
   padding: 0 2px 17px;
   border-bottom: 1px solid rgb(255 255 255 / .14);
+  margin-bottom: 12px;
 }
-.what-box-in {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  position: relative;
-}
-.what-content {
-  position: relative;
-  width: 100%;
-  min-height: 96px;
-  padding: 23px 26px;
-  box-sizing: border-box;
-  border: 1px solid rgb(255 255 255 / .16);
-  background: linear-gradient(110deg, rgba(14, 11, 17, .98), rgba(10, 8, 12, .96));
-  transition: border-color .35s ease, background .35s ease, padding .35s ease;
-  cursor: pointer;
-  outline: none;
-}
-.what-content:hover,
-.what-content:focus-visible,
-.what-content-active {
-  border-color: rgb(194 164 255 / .64);
-  background: linear-gradient(110deg, rgba(35, 25, 46, .99), rgba(14, 10, 18, .98));
-}
-.what-card-head {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 46px;
-}
-.what-number {
-  color: var(--accentColor);
-  font-size: 11px;
-  letter-spacing: .12em;
-  flex: 0 0 26px;
-}
-.what-title-wrap { min-width: 0; }
-.what-content h3 {
-  margin: 0;
-  font-size: clamp(20px, 1.75vw, 27px);
-  line-height: 1.15;
-  letter-spacing: -.035em;
-  font-weight: 620;
-}
-.what-content h4 {
-  margin: 6px 0 0;
-  color: rgb(235 226 244 / .42);
-  font-size: 12px;
-  font-weight: 350;
-  letter-spacing: .04em;
-}
-.what-arrow {
-  margin-left: auto;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  border: 1px solid rgb(255 255 255 / .38);
-  position: relative;
-  transition: border-color .3s ease, transform .3s ease;
-}
-.what-arrow::before {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  left: 10px;
-  top: 8px;
-  border-right: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-  transform: rotate(45deg);
-  transition: transform .3s ease, top .3s ease;
-}
-.what-content-active .what-arrow::before { transform: rotate(225deg); top: 12px; }
-.what-content-active .what-arrow { border-color: var(--accentColor); }
-.what-content-in {
-  display: block;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height .42s ease, opacity .3s ease, margin .3s ease;
-  margin: 0 0 0 46px;
-}
-.what-content-active .what-content-in {
-  max-height: 520px;
-  opacity: 1;
-  margin-top: 19px;
-}
-.what-description {
-  min-height: 0;
-  overflow: hidden;
-  max-width: 650px;
-  color: rgb(235 226 244 / .76);
-  font-size: 13px;
-  line-height: 1.7;
-  font-weight: 350;
-  margin: 0 0 18px;
-}
-.what-skill-groups {
-  min-height: 0;
-  display: grid;
-  gap: 15px;
-  overflow: hidden;
-}
-.what-skill-group h5 {
-  color: rgb(235 226 244 / .42);
-  text-transform: uppercase;
-  font-size: 9px;
-  letter-spacing: .16em;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-.what-content-flex { display: flex; flex-wrap: wrap; gap: 7px; }
-.what-tags {
-  color: rgb(245 240 250 / .86);
-  font-size: 11px;
-  line-height: 1;
-  padding: 7px 10px;
-  background: rgb(255 255 255 / .075);
-  border: 1px solid rgb(255 255 255 / .13);
-  border-radius: 3px;
-  white-space: nowrap;
-}
-.what-sibling { opacity: .72; }
-.what-panel-foot {
-  text-align: right;
-  margin: 18px 2px 0;
-  font-size: 9px;
-}
-
-@media (max-width: 1100px) {
-  .whatIDO {
-    grid-template-columns: minmax(220px, .72fr) minmax(440px, 1.28fr);
-    gap: 35px;
-  }
+@media(max-width: 1100px) {
+  .whatIDO { grid-template-columns: minmax(220px,.72fr) minmax(440px,1.28fr); gap: 35px; }
   .what-heading { padding-left: 0; }
-  .what-heading h2 { font-size: clamp(58px, 7vw, 82px); }
-  .what-content { padding: 20px; }
-  .what-content-in { margin-left: 40px; }
+  .what-heading h2 { font-size: clamp(58px,7vw,82px); }
 }
-@media (max-width: 900px) {
-  .whatIDO {
-    min-height: auto;
-    padding: 90px 0 110px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 38px;
-  }
-  .what-heading { padding: 0; }
-  .what-kicker { margin-bottom: 16px; }
-  .what-heading h2 { font-size: clamp(62px, 12vw, 88px); }
-  .what-heading-note { margin-top: 18px; }
-  .what-panel { max-width: 680px; }
-  .what-content { min-height: 86px; padding: 18px; }
-  .what-content h3 { font-size: clamp(18px, 4vw, 24px); }
-  .what-content-in { margin-left: 0; }
-  .what-content-active .what-content-in { margin-top: 16px; }
-  .what-description { font-size: 12px; }
-  .what-tags { font-size: 10px; }
+@media(max-width: 900px) {
+  .whatIDO { min-height: auto; padding: 90px 0 110px; display:flex; flex-direction:column; align-items:stretch; gap:38px; }
+  .what-heading { padding:0; }
+  .what-kicker { margin-bottom:16px; }
+  .what-heading h2 { font-size:clamp(62px,12vw,88px); }
+  .what-heading-note { margin-top:18px; }
+  .what-panel { max-width:680px; }
 }
-@media (max-width: 480px) {
-  .whatIDO { width: calc(100% - 36px); padding: 72px 0 82px; gap: 30px; }
-  .what-panel-topline { font-size: 8px; }
-  .what-card-head { gap: 12px; }
-  .what-number { flex-basis: 20px; }
-  .what-content { padding: 16px 13px; }
-  .what-content h3 { font-size: 17px; }
-  .what-content h4 { font-size: 11px; }
-  .what-arrow { width: 26px; height: 26px; flex-basis: 26px; }
-  .what-arrow::before { left: 8px; top: 7px; }
-  .what-content-active .what-arrow::before { top: 11px; }
-  .what-tags { padding: 6px 8px; font-size: 9px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .what-content, .what-content-in, .what-arrow, .what-arrow::before { transition: none; }
+@media(max-width:480px) {
+  .whatIDO { width:calc(100% - 36px); padding:72px 0 82px; gap:30px; }
+  .what-panel-topline { font-size:8px; }
 }
