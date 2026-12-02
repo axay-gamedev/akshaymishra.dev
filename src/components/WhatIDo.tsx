@@ -66,7 +66,7 @@ const WhatIDo = () => (
         items={disciplines}
         defaultOpen={[2]}
         defaultActive="Data Structures"
-        width={620}
+        width={820}
         rowHeight={29}
         indent={190}
         trunk={14}
