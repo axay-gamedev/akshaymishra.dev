@@ -356,3 +356,18 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+
+/* Keep scrolled page content above the fixed 3D character.
+   The character remains visible through transparent sections but no longer
+   obscures the skills panel or its labels. */
+@media screen and (min-width: 1025px) {
+  #smooth-wrapper {
+    position: relative;
+    z-index: 12;
+  }
+
+  .character-model {
+    z-index: 11;
+  }
+}
