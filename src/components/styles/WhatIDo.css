@@ -90,3 +90,28 @@
   .what-panel { padding: 16px 14px 18px; }
   .what-panel-topline { font-size: 8px; }
 }
+
+
+/* Keep the skills menu aligned with its panel instead of overflowing it. */
+.what-panel > div:not(.what-panel-topline) {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.what-panel svg,
+.what-panel canvas {
+  max-width: 100%;
+}
+@media (max-width: 1200px) {
+  .whatIDO {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  }
+}
+@media (max-width: 900px) {
+  .what-panel {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+    overflow: hidden;
+  }
+}
