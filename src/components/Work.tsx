@@ -13,7 +13,7 @@ const projects = [
     tools: "React, WebRTC, Socket.IO, Node.js, Express, Canvas API",
     image: "/images/photobooth.png",
     alt: "Photobooth project preview",
-    href: "https://photobooth-zenm.onrender.com/",
+    href: "https://photobooth-three-zeta.vercel.app/",
   },
   {
     name: "SkillForge",
